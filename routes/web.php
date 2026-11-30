@@ -16,6 +16,7 @@ use App\Http\Controllers\AdminPagesController;
 use App\Http\Controllers\AdminPanelController;
 use App\Http\Controllers\AdminPressItemsController;
 use App\Http\Controllers\AdminReassuranceController;
+use App\Http\Controllers\AdminServiceSuggestionsController;
 use App\Http\Controllers\AdminSiteSettingsController;
 use App\Http\Controllers\AdminSupportController;
 use App\Http\Controllers\AdminTemplatesController;
@@ -29,6 +30,7 @@ use App\Http\Controllers\CmsPageController;
 use App\Http\Controllers\CreateSubscriptionController;
 use App\Http\Controllers\DocumentsController;
 use App\Http\Controllers\KycController;
+use App\Http\Controllers\ServiceSuggestionController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SupportChatController;
 use App\Http\Controllers\WalletController;
@@ -67,6 +69,7 @@ Route::middleware('guest')->group(function (): void {
     Route::get('/en/userlogin', [AuthController::class, 'showLogin'])->name('login');
     Route::get('/en/userlogin.html', fn () => redirect('/en/userlogin', 301));
     Route::post('/en/userlogin', [AuthController::class, 'login']);
+    Route::post('/en/suggest-service', [ServiceSuggestionController::class, 'store'])->name('service-suggestions.store');
 
     Route::get('/en/register', [AuthController::class, 'showRegister'])->name('register');
     Route::get('/en/register.html', fn () => redirect('/en/register', 301));
@@ -139,6 +142,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('en/admin')->group(function ()
     Route::resource('offers', AdminOffersController::class)->names('admin.offers')->parameters(['offers' => 'offer'])->except('show');
     Route::post('/offers/{offer}/approve', [AdminOffersController::class, 'approve'])->name('admin.offers.approve');
     Route::post('/offers/{offer}/reject', [AdminOffersController::class, 'reject'])->name('admin.offers.reject');
+    Route::get('/service-suggestions', [AdminServiceSuggestionsController::class, 'index'])->name('admin.service-suggestions.index');
+    Route::put('/service-suggestions/{suggestion}', [AdminServiceSuggestionsController::class, 'update'])->name('admin.service-suggestions.update');
+    Route::post('/service-suggestions/{suggestion}/approve', [AdminServiceSuggestionsController::class, 'approve'])->name('admin.service-suggestions.approve');
+    Route::post('/service-suggestions/{suggestion}/reject', [AdminServiceSuggestionsController::class, 'reject'])->name('admin.service-suggestions.reject');
+    Route::delete('/service-suggestions/{suggestion}', [AdminServiceSuggestionsController::class, 'destroy'])->name('admin.service-suggestions.destroy');
     Route::resource('pages', AdminPagesController::class)->names('admin.pages')->parameters(['pages' => 'page'])->except('show');
     Route::get('/{section}', [AdminPanelController::class, 'show'])
         ->where('section', 'dashboard|shared-subscriptions|joined-subscriptions|waiting-list|wallet|cards|account|settings|chat');

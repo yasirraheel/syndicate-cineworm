@@ -360,6 +360,7 @@ HTML;
             ['/en/admin/brands', 'Brands', '<path d="M4 5h10l9 9-9 9-10-10V5Zm5 5h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
             ['/en/admin/categories', 'Categories', '<path d="M4 4h8v8H4V4Zm14 0h8v8h-8V4ZM4 18h8v8H4v-8Zm14 0h8v8h-8v-8Z"/>'],
             ['/en/admin/offers', 'Offers', '<path d="M4 6h22v18H4V6Zm2 2v4h18V8H6Zm0 6v8h7v-8H6Zm9 0v3h7v-3h-7Zm0 5v3h7v-3h-7Z"/>'],
+            ['/en/admin/service-suggestions', 'Suggested Services', '<path d="M15 3a9 9 0 0 0-5.6 16c.6.5 1 1.2 1.1 2h9c.1-.8.5-1.5 1.1-2A9 9 0 0 0 15 3Zm-3 22h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'],
             ['/en/admin/templates', 'Templates', '<path d="M5 4h20v22H5V4Zm4 6h12M9 15h12M9 20h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'],
             ['/en/admin/content/settings', 'Site settings', '<path d="M4 7h22M4 15h22M4 23h22" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="7" r="3"/><circle cx="20" cy="15" r="3"/><circle cx="13" cy="23" r="3"/>'],
             ['/en/admin/pages', 'Pages', '<path d="M7 3h10l5 5v19H7V3Zm10 1v5h5M10 14h9M10 19h9M10 24h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'],

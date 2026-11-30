@@ -30,7 +30,7 @@
         <div class="row create-sub-wrapper">
             <nav class="navbar-create-sub">
                 <a class="navbar-create-sub-header" href="/en">
-                    <img class="navbar-create-sub-logo" src="{{ asset('img/logo-dark.svg') }}" alt="logo" loading="lazy">
+                    <img class="navbar-create-sub-logo" src="/img/syndicate-logo-white.svg?v=21aad90" alt="Syndicate" loading="lazy">
                     <h1 class="navbar-create-sub-subtitle">Create your shared subscription</h1>
                     <span class="step-indicator" style="width: {{ ($stepIndex + 1) / count($steps) * 100 }}%"></span>
                 </a>
@@ -50,9 +50,9 @@
             <div class="subscription-progress">
                 <div class="subscription-progress-bar" style="width: {{ 12.5 * ($stepIndex + 1) }}%"></div>
             </div>
-            <main class="col-12 col-lg-9 pt-3 px-4 d-flex pl-4 pl-5-lg align-items-center" role="main">
-                <div class="w-100">
-                    <a class="d-inline-flex align-items-center text-green" href="{{ $previousStep ? route('user.create-subscription', ['step' => $previousStep]) : route('user.shared-subscriptions') }}">
+            <main class="col-12 col-lg-9 pt-4 pb-5 px-4 d-flex pl-4 pl-5-lg align-items-start" role="main">
+                <div class="w-100" style="padding-top: 8px;">
+                    <a class="d-inline-flex align-items-center text-green mb-3" style="gap: 6px; position: relative; z-index: 2;" href="{{ $previousStep ? route('user.create-subscription', ['step' => $previousStep]) : route('user.shared-subscriptions') }}">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10.4139 7.41403C10.8044 7.02357 10.8044 6.3905 10.4139 6.00003C10.0235 5.60956 9.39041 5.60956 8.99994 6.00003L3.70705 11.2929C3.31652 11.6834 3.31652 12.3166 3.70705 12.7071L8.99994 18C9.39041 18.3905 10.0235 18.3905 10.4139 18C10.8044 17.6096 10.8044 16.9765 10.4139 16.586L6.82794 13L18.4139 13C18.9662 13 19.4139 12.5523 19.4139 12C19.4139 11.4477 18.9662 11 18.4139 11L6.82794 11L10.4139 7.41403Z" fill="currentColor" /></svg>
                         <span class="p2-bold">Previous</span>
                     </a>
