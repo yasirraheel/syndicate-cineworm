@@ -65,11 +65,12 @@ Route::get('/cms/en/duolingo-family-plan-cost-current-discounts-on-duolingo-supe
     ->defaults('page', 'duolingo-family-plan-cost-current-discounts-on-duolingo-super-max/index.html');
 Route::get('/cms/en/{page}', [CmsPageController::class, 'show'])->where('page', '[A-Za-z0-9][A-Za-z0-9-]*');
 
+Route::post('/en/suggest-service', [ServiceSuggestionController::class, 'store'])->name('service-suggestions.store');
+
 Route::middleware('guest')->group(function (): void {
     Route::get('/en/userlogin', [AuthController::class, 'showLogin'])->name('login');
     Route::get('/en/userlogin.html', fn () => redirect('/en/userlogin', 301));
     Route::post('/en/userlogin', [AuthController::class, 'login']);
-    Route::post('/en/suggest-service', [ServiceSuggestionController::class, 'store'])->name('service-suggestions.store');
 
     Route::get('/en/register', [AuthController::class, 'showRegister'])->name('register');
     Route::get('/en/register.html', fn () => redirect('/en/register', 301));
