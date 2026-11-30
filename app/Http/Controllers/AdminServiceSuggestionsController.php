@@ -62,6 +62,17 @@ class AdminServiceSuggestionsController extends Controller
         return back()->with('status', 'Suggestion "' . $suggestion->service_name . '" marked as rejected.');
     }
 
+    public function edit(ServiceSuggestion $suggestion)
+    {
+        $suggestion->load('user');
+
+        return $this->adminShell(
+            view('admin.service-suggestions.edit', compact('suggestion'))->render(),
+            'Edit suggested service',
+            '/en/admin/service-suggestions',
+        );
+    }
+
     public function update(Request $request, ServiceSuggestion $suggestion): RedirectResponse
     {
         $validated = $request->validate([
@@ -74,7 +85,9 @@ class AdminServiceSuggestionsController extends Controller
             'admin_notes' => isset($validated['admin_notes']) ? trim($validated['admin_notes']) ?: null : null,
         ]);
 
-        return back()->with('status', 'Suggestion "' . $suggestion->service_name . '" updated.');
+        return redirect()
+            ->route('admin.service-suggestions.index')
+            ->with('status', 'Suggestion "' . $suggestion->service_name . '" updated.');
     }
 
     public function destroy(ServiceSuggestion $suggestion): RedirectResponse

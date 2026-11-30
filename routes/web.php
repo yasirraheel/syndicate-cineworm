@@ -144,6 +144,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('en/admin')->group(function ()
     Route::post('/offers/{offer}/approve', [AdminOffersController::class, 'approve'])->name('admin.offers.approve');
     Route::post('/offers/{offer}/reject', [AdminOffersController::class, 'reject'])->name('admin.offers.reject');
     Route::get('/service-suggestions', [AdminServiceSuggestionsController::class, 'index'])->name('admin.service-suggestions.index');
+    Route::get('/service-suggestions/{suggestion}/edit', [AdminServiceSuggestionsController::class, 'edit'])->name('admin.service-suggestions.edit');
     Route::put('/service-suggestions/{suggestion}', [AdminServiceSuggestionsController::class, 'update'])->name('admin.service-suggestions.update');
     Route::post('/service-suggestions/{suggestion}/approve', [AdminServiceSuggestionsController::class, 'approve'])->name('admin.service-suggestions.approve');
     Route::post('/service-suggestions/{suggestion}/reject', [AdminServiceSuggestionsController::class, 'reject'])->name('admin.service-suggestions.reject');
